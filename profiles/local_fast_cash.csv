@@ -1,0 +1,15 @@
+key,value,notes
+professional_expertise,1,"No specialized professional lane assumed"
+can_teach,0,"No"
+can_do_local_service,5,"Can do local service"
+has_vehicle,2,"Can travel locally"
+remote_only,0,"Local work okay"
+urgent_cash,5,"Needs fast cash"
+phone_support_ok,0,"No"
+bilingual_or_language_skill,0,"No"
+owns_rentable_asset,0,"No"
+medical_plasma_ok,0,"No"
+physical_labor_ok,5,"Can do physical work safely"
+startup_budget_usd,25,"Small budget"
+hours_available_per_day,6,"Six hours available"
+

@@ -1,0 +1,9 @@
+scenario,gross_revenue,item_cost,platform_fee_pct,fixed_fee,shipping_cost,supplies_cost,miles,mileage_rate,other_costs,hours,tax_reserve_pct,notes
+Local $99 spreadsheet job,99,0,0,0,0,0,0,0.725,0,3,25,"Remote fixed-service job; tax reserve included"
+Local $149 rush tech setup,149,0,0,0,0,0,4,0.725,0,3,25,"Higher fixed-price local job can clear the net target"
+Upwork $125 fixed service,125,0,10,0,0,0,0,0.725,0,4,25,"Example assumes 10% platform cost; confirm current contract fee"
+Facebook local flip,150,40,0,0,0,0,12,0.725,0,3,25,"Local pickup resale; no platform fee assumed"
+eBay electronics flip,180,80,13.6,0.4,18,3,8,0.725,0,4,25,"Example category fee; confirm actual category fee"
+Mercari small flip,100,45,10,0,8,2,6,0.725,0,3,25,"Example seller fee; confirm current fee before listing"
+Driving delivery block,110,0,0,0,0,0,65,0.725,0,5,20,"Mileage can destroy net even when gross looks good"
+Field task stack,45,0,0,0,0,0,20,0.725,0,3,20,"Filler route; likely reject unless already nearby"

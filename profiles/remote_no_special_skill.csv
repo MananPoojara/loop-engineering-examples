@@ -1,0 +1,15 @@
+key,value,notes
+professional_expertise,0,"No specialized skill assumed"
+can_teach,0,"No"
+can_do_local_service,0,"No local services"
+has_vehicle,0,"No vehicle"
+remote_only,1,"Remote only"
+urgent_cash,5,"Needs fast cash"
+phone_support_ok,4,"Phone/chat support acceptable"
+bilingual_or_language_skill,1,"Basic writing/language skill"
+owns_rentable_asset,0,"None"
+medical_plasma_ok,0,"No"
+physical_labor_ok,0,"No"
+startup_budget_usd,0,"No upfront budget"
+hours_available_per_day,6,"Six hours available"
+

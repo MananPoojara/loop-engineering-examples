@@ -1,0 +1,9 @@
+scenario,gross_revenue,item_cost,platform_fee_pct,fixed_fee,shipping_cost,supplies_cost,miles,mileage_rate,other_costs,hours,tax_reserve_pct,notes,platform_fee,mileage_cost,pre_tax_net,tax_reserve,net_after_reserve,hourly_after_reserve,decision
+Local $99 spreadsheet job,99,0,0,0,0,0,0,0.725,0,3,25,Remote fixed-service job; tax reserve included,0.0,0.0,99.0,24.75,74.25,24.75,reject_or_stack
+Local $149 rush tech setup,149,0,0,0,0,0,4,0.725,0,3,25,Higher fixed-price local job can clear the net target,0.0,2.9,146.1,36.52,109.57,36.52,accept
+Upwork $125 fixed service,125,0,10,0,0,0,0,0.725,0,4,25,Example assumes 10% platform cost; confirm current contract fee,12.5,0.0,112.5,28.12,84.38,21.09,reject_or_stack
+Facebook local flip,150,40,0,0,0,0,12,0.725,0,3,25,Local pickup resale; no platform fee assumed,0.0,8.7,101.3,25.32,75.97,25.32,reject_or_stack
+eBay electronics flip,180,80,13.6,0.4,18,3,8,0.725,0,4,25,Example category fee; confirm actual category fee,24.48,5.8,48.32,12.08,36.24,9.06,reject_low_hourly
+Mercari small flip,100,45,10,0,8,2,6,0.725,0,3,25,Example seller fee; confirm current fee before listing,10.0,4.35,30.65,7.66,22.99,7.66,reject_low_hourly
+Driving delivery block,110,0,0,0,0,0,65,0.725,0,5,20,Mileage can destroy net even when gross looks good,0.0,47.12,62.88,12.57,50.3,10.06,reject_low_hourly
+Field task stack,45,0,0,0,0,0,20,0.725,0,3,20,Filler route; likely reject unless already nearby,0.0,14.5,30.5,6.1,24.4,8.13,reject_low_hourly

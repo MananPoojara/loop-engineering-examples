@@ -1,0 +1,15 @@
+key,value,notes
+professional_expertise,0,"0-5: strong paid/professional knowledge in coding, finance, law, medicine, engineering, writing, language, operations, etc."
+can_teach,0,"0-5: ability to tutor a subject confidently"
+can_do_local_service,0,"0-5: ability to do assembly, cleaning, moving, yard work, tech setup, errands, etc."
+has_vehicle,0,"0-5: 0 none, 3 car, 5 truck/van/SUV suitable for deliveries or moving"
+remote_only,1,"0 no, 1 yes"
+urgent_cash,5,"0-5: need money in 24-72 hours"
+phone_support_ok,0,"0-5: willingness and ability to do phone/chat customer support"
+bilingual_or_language_skill,0,"0-5: fluent second language or strong English teaching/writing skill"
+owns_rentable_asset,0,"0-5: car, storage space, equipment, parking, or other rentable asset"
+medical_plasma_ok,0,"0-5: only if medically suitable and comfortable after reading official guidance"
+physical_labor_ok,0,"0-5: ability to safely lift, move, clean, assemble, or do shift labor"
+startup_budget_usd,0,"cash available for registration fees, supplies, transport, lead costs; keep at 0 if avoiding all upfront costs"
+hours_available_per_day,4,"realistic hours available per day"
+

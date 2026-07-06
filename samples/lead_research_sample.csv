@@ -1,0 +1,5 @@
+company,website,decision_maker_role,fit_reason,contact_path,next_step,notes
+Example HVAC Co,https://example.com,Owner,"Local service company likely needs Google review cleanup and lead spreadsheet hygiene",Website contact form,Send $99 spreadsheet cleanup pitch,Replace with real leads before sending
+Sample Dental Studio,https://example.org,Practice Manager,"Appointment-heavy business with likely patient list/reporting needs",Website email,Pitch website flow test or spreadsheet cleanup,Use public business info only
+Demo SaaS Tool,https://example.net,Founder,"Small software site likely benefits from signup-flow QA",LinkedIn or contact form,Pitch $99 website testing report,Do not scrape private data
+

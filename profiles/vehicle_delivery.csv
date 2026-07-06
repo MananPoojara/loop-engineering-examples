@@ -1,0 +1,15 @@
+key,value,notes
+professional_expertise,0,"No specialized professional lane assumed"
+can_teach,0,"No"
+can_do_local_service,3,"Can do local services with vehicle"
+has_vehicle,5,"Truck/van/SUV or delivery-ready car"
+remote_only,0,"Local work okay"
+urgent_cash,5,"Needs fast cash"
+phone_support_ok,0,"No"
+bilingual_or_language_skill,0,"No"
+owns_rentable_asset,2,"Vehicle might also be rentable"
+medical_plasma_ok,0,"No"
+physical_labor_ok,4,"Can lift/move safely"
+startup_budget_usd,50,"Fuel/registration budget"
+hours_available_per_day,6,"Six hours available"
+

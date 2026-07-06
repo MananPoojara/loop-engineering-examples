@@ -1,0 +1,30 @@
+category,platform,query,url_template,priority,notes
+fixed_service,Upwork,spreadsheet cleanup,https://www.upwork.com/nx/search/jobs/?q={query},1,Look for small urgent cleanup tasks under 50 proposals
+fixed_service,Upwork,google sheets cleanup,https://www.upwork.com/nx/search/jobs/?q={query},1,Best fit for $99-$149 fixed deliverable
+fixed_service,Upwork,excel formatting,https://www.upwork.com/nx/search/jobs/?q={query},1,Offer clean table plus summary tab
+fixed_service,Upwork,website testing,https://www.upwork.com/nx/search/jobs/?q={query},1,Offer screenshots severity and recommendations
+fixed_service,Upwork,checkout flow QA,https://www.upwork.com/nx/search/jobs/?q={query},1,Best for ecommerce and SaaS
+fixed_service,Upwork,lead research spreadsheet,https://www.upwork.com/nx/search/jobs/?q={query},1,Offer 75 targeted leads for $149
+fixed_service,Upwork,AI content editing,https://www.upwork.com/nx/search/jobs/?q={query},1,Offer fact-check and rewrite package
+fixed_service,Freelancer,data cleanup,https://www.freelancer.com/search/projects?keyword={query},2,Use fixed scope only
+fixed_service,Freelancer,website testing,https://www.freelancer.com/search/projects?keyword={query},2,Skip vague unpaid-test jobs
+fixed_service,Freelancer,lead research,https://www.freelancer.com/search/projects?keyword={query},2,Target clear deliverables
+fixed_service,Fiverr,spreadsheet cleanup,https://www.fiverr.com/start_selling,2,Publish gig rather than searching jobs
+fixed_service,Contra,spreadsheet cleanup,https://contra.com/independents,2,Create profile and pitch direct
+paid_research,Respondent,participant studies,https://www.respondent.io/become-a-participant,1,Apply to high-fit $75+ studies
+paid_research,User Interviews,paid studies,https://www.userinterviews.com/hello,1,Apply to high-fit professional studies
+paid_research,Dscout,research missions,https://dscout.com/participate-in-research-studies,2,Diary/live missions can pay more than express
+paid_testing,UserTesting,website test,https://www.usertesting.com/get-paid-to-test,2,Complete practice test
+ai_training,DataAnnotation,AI trainer,https://www.dataannotation.tech/,1,Complete assessment carefully
+ai_training,Outlier,AI trainer,https://outlier.ai/,1,Choose strongest domain
+ai_training,Alignerr,AI training,https://www.alignerr.com/jobs,1,Apply to skill-matched roles
+ai_training,Mercor,expert AI projects,https://www.mercor.com/experts/,2,Only apply where credentials fit
+local_service,Craigslist,furniture assembly,https://www.craigslist.org/about/sites,1,Choose local site then gigs/services
+local_service,Craigslist,moving help,https://www.craigslist.org/about/sites,1,Screen hard for scams and safety
+local_service,Nextdoor,tech setup,https://nextdoor.com/,1,Post fixed $99 local offer
+shift_work,Instawork,local shifts,https://www.instawork.com/worker,2,Accept only shifts clearing hourly floor
+shift_work,Wonolo,same day jobs,https://jobs.wonolo.com/,2,Check local availability
+shift_work,Indeed Flex,temp shifts,https://indeedflex.com/,2,Verify visible wage and shift length
+shift_work,Jobble,hourly gigs,https://jobble.com/work,2,Confirm direct-deposit and job terms
+reselling,Facebook Marketplace,owned items,https://www.facebook.com/marketplace/,3,List owned items before buying inventory
+reselling,eBay,sold comps,https://www.ebay.com/sch/i.html?_nkw={query}&LH_Sold=1&LH_Complete=1,3,Use sold comps before buying inventory

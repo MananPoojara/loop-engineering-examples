@@ -1,0 +1,15 @@
+key,value,notes
+professional_expertise,5,"Strong skill or credential"
+can_teach,3,"Can tutor or explain domain"
+can_do_local_service,0,"Remote preference"
+has_vehicle,0,"No vehicle assumed"
+remote_only,1,"Remote only"
+urgent_cash,3,"Moderate urgency"
+phone_support_ok,1,"Low willingness"
+bilingual_or_language_skill,2,"Some writing/language strength"
+owns_rentable_asset,0,"None"
+medical_plasma_ok,0,"No"
+physical_labor_ok,0,"No"
+startup_budget_usd,0,"No upfront budget"
+hours_available_per_day,5,"Five hours available"
+
