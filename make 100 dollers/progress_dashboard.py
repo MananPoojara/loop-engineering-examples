@@ -12,6 +12,17 @@ from pathlib import Path
 
 SUCCESS_WORDS = {"paid", "booked", "accepted", "scheduled", "reply", "completed"}
 FAIL_WORDS = {"rejected", "scam", "declined", "waitlisted", "below_floor"}
+ACTIONABLE_LAPTOP_TYPES = {
+    "AI training",
+    "AI tasks",
+    "Expert network",
+    "Freelance service",
+    "Paid research",
+    "Paid testing",
+    "Remote customer support",
+    "Transcription/captioning",
+    "Microtask",
+}
 
 
 def read_csv(path: Path) -> list[dict[str, str]]:
@@ -84,15 +95,26 @@ def write_report(
     bid_rows: list[dict[str, str]],
     direct_rows: list[dict[str, str]],
     outbound_rows: list[dict[str, str]],
+    prospect_rows: list[dict[str, str]],
+    application_rows: list[dict[str, str]],
     evidence_rows: list[dict[str, str]],
+    source_health_rows: list[dict[str, str]],
 ) -> None:
     tracker = summarize_tracker(tracker_rows)
     profit = summarize_profit(profit_rows)
     evidence = summarize_evidence(evidence_rows)
     source_types = Counter(row.get("source_type", "blank") for row in source_rows)
+    actionable_source_types = Counter(
+        row.get("source_type", "blank")
+        for row in source_rows
+        if row.get("source_type") in ACTIONABLE_LAPTOP_TYPES
+    )
     bid_status = Counter((row.get("status") or "blank").strip() or "blank" for row in bid_rows)
     direct_status = Counter((row.get("status") or "blank").strip() or "blank" for row in direct_rows)
     outbound_status = Counter((row.get("status") or "blank").strip() or "blank" for row in outbound_rows)
+    prospect_status = Counter((row.get("status") or "blank").strip() or "blank" for row in prospect_rows)
+    application_status = Counter((row.get("status") or "blank").strip() or "blank" for row in application_rows)
+    source_health_status = Counter((row.get("status") or "blank").strip() or "blank" for row in source_health_rows)
 
     actual_net = tracker["actual_net"]
     actual_gross = tracker["actual_gross"]
@@ -159,13 +181,53 @@ def write_report(
             lines.append(f"- {status}: {count}")
         lines.append("")
 
+    if prospect_rows:
+        lines.append("## Prospect Capture Status")
+        lines.append("")
+        lines.append(f"- Prospect rows: {len(prospect_rows)}")
+        for status, count in prospect_status.most_common():
+            lines.append(f"- {status}: {count}")
+        lines.append("")
+
+    if application_rows:
+        lines.append("## Remote Application Status")
+        lines.append("")
+        lines.append(f"- Application rows: {len(application_rows)}")
+        for status, count in application_status.most_common():
+            lines.append(f"- {status}: {count}")
+        lines.append("")
+
+    if source_health_rows:
+        lines.append("## Source Health Status")
+        lines.append("")
+        lines.append(f"- Checked source URLs: {len(source_health_rows)}")
+        for status, count in source_health_status.most_common():
+            lines.append(f"- {status}: {count}")
+        problem_rows = [
+            row
+            for row in source_health_rows
+            if (row.get("status") or "").strip() in {"broken", "error", "retry", "manual_check", "redirect", "unknown"}
+        ]
+        if problem_rows:
+            lines.append("- Review before applying:")
+            for row in problem_rows[:8]:
+                lines.append(f"  - {row.get('source', '')}: {row.get('status', '')} ({row.get('note', '')})")
+        lines.append("- Full report: `source_health_report.md`")
+        lines.append("")
+
     lines.append("## Channels")
     lines.append("")
     for channel, count in tracker["by_channel"].most_common():
         lines.append(f"- {channel}: {count}")
     lines.append("")
 
-    lines.append("## Source Database Mix")
+    lines.append("## Laptop-Actionable Source Mix")
+    lines.append("")
+    for source_type, count in actionable_source_types.most_common():
+        lines.append(f"- {source_type}: {count}")
+    lines.append("")
+
+    lines.append("## Full Researched Source Mix")
     lines.append("")
     for source_type, count in source_types.most_common():
         lines.append(f"- {source_type}: {count}")
@@ -188,7 +250,7 @@ def write_report(
     if verified_net >= 100:
         lines.append("- Audit payment received, exact date, expenses, tax reserve, and repeatability. Then repeat the source that produced the money.")
     else:
-        lines.append("- Execute `daily_checklist.md`: send fixed-service bids first, then complete AI-training applications, then use shift/resale/filler routes only after net math passes.")
+        lines.append("- Execute `today_priority_plan.md`: send laptop-only direct outbound messages first, then fixed-service bids, then AI-training applications.")
         lines.append("- Update `daily_execution_tracker.csv` immediately after each application, reply, booking, payment, and rejection.")
         lines.append("- Add paid proof to `evidence_log.csv` with `action_logger.py log-evidence` before treating income as verified.")
     lines.append("")
@@ -205,7 +267,10 @@ def main() -> None:
     parser.add_argument("--bid-queue", default="bid_queue.csv")
     parser.add_argument("--direct-queue", default="direct_outreach_queue.csv")
     parser.add_argument("--outbound-batch", default="today_outbound_batch.csv")
+    parser.add_argument("--prospect-queue", default="prospect_capture_queue.csv")
+    parser.add_argument("--application-queue", default="remote_application_queue.csv")
     parser.add_argument("--evidence-log", default="evidence_log.csv")
+    parser.add_argument("--source-health", default="source_health_report.csv")
     parser.add_argument("--output", default="progress_dashboard.md")
     args = parser.parse_args()
 
@@ -217,7 +282,10 @@ def main() -> None:
         read_csv(Path(args.bid_queue)),
         read_csv(Path(args.direct_queue)),
         read_csv(Path(args.outbound_batch)),
+        read_csv(Path(args.prospect_queue)),
+        read_csv(Path(args.application_queue)),
         read_csv(Path(args.evidence_log)),
+        read_csv(Path(args.source_health)),
     )
 
 

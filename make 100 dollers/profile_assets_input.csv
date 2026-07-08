@@ -1,15 +1,14 @@
 key,value,notes
 display_name,Your Name,Use your real public marketplace name or business display name
-primary_skill,spreadsheet cleanup,Pick one: spreadsheet cleanup / website testing / lead research / AI content fact-checking / tech setup
-secondary_skill,website testing,Optional second offer
-domain_strengths,"spreadsheets, web research, QA testing, AI content review",Comma-separated believable strengths
-tools,"Google Sheets, Excel, Google Docs, Chrome, screenshots",Tools you can actually use
+primary_skill,AI-assisted website QA and spreadsheet cleanup,Pick one: spreadsheet cleanup / website testing / lead research / AI content fact-checking / tech setup
+secondary_skill,small automation scripts and AI content fact-checking,Optional second offer
+domain_strengths,"web research, QA testing, spreadsheet cleanup, AI content review, small Python/JavaScript scripts with Codex assistance",Comma-separated believable strengths
+tools,"laptop, internet, Codex, Claude, Google Sheets, Excel-compatible files, Google Docs, Chrome, screenshots",Tools you can actually use
 turnaround,24 hours,Standard delivery promise
 timezone,US time zones,Use your real availability/time zone
-availability,10-20 hours per week,Use realistic availability
+availability,20-35 hours per week,Use realistic availability
 proof_sample,samples/spreadsheet_cleanup_offer.md,Path to sample/proof-of-work file
 starting_price,$49,Starter price
-standard_price,$99,Standard package price
+standard_price,$149,Standard package price
 rush_price,$149,Rush package price
 tone,clear and practical,How the profile should sound
-

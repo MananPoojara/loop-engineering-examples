@@ -5,24 +5,24 @@ Generated from `profile_assets_input.csv`. Replace any claim that is not true be
 ## Upwork / Contra Headline
 
 ```text
-Spreadsheet Cleanup Specialist | Website Testing | Fast Fixed-Scope Help
+Ai-Assisted Website Qa And Spreadsheet Cleanup Specialist | Small Automation Scripts And Ai Content Fact-Checking | Fast Fixed-Scope Help
 ```
 
 ## Short Profile Bio
 
 ```text
-I help small businesses, founders, and busy teams turn messy work into clean, usable deliverables. My strongest areas are spreadsheets, web research, QA testing, AI content review. I work with Google Sheets, Excel, Google Docs, Chrome, screenshots, and I prefer fixed-scope jobs with clear outcomes, fast turnaround, and practical communication.
+I help small businesses, founders, and busy teams turn messy work into clean, usable deliverables. My strongest areas are web research, QA testing, spreadsheet cleanup, AI content review, small Python/JavaScript scripts with Codex assistance. I work with laptop, internet, Codex, Claude, Google Sheets, Excel-compatible files, Google Docs, Chrome, screenshots, and I prefer fixed-scope jobs with clear outcomes, fast turnaround, and practical communication.
 
-Good first projects for me: spreadsheet cleanup, website testing, lead research spreadsheets, website/app testing reports, and AI-generated content cleanup. I can usually deliver a focused starter project within 24 hours.
+Good first projects for me: AI-assisted website QA and spreadsheet cleanup, small automation scripts and AI content fact-checking, lead research spreadsheets, website/app testing reports, and AI-generated content cleanup. I can usually deliver a focused starter project within 24 hours.
 ```
 
 ## AI Training / Data Annotation Bio
 
 ```text
-I evaluate written and structured outputs for accuracy, clarity, instruction following, and usefulness. I am comfortable comparing multiple answers, identifying unsupported claims, checking whether an answer satisfies the prompt, and rewriting content so it is concise and correct. My strongest areas are spreadsheets, web research, QA testing, AI content review. I am available 10-20 hours per week and I follow task instructions carefully before submitting judgments.
+I evaluate written and structured outputs for accuracy, clarity, instruction following, and usefulness. I am comfortable comparing multiple answers, identifying unsupported claims, checking whether an answer satisfies the prompt, and rewriting content so it is concise and correct. My strongest areas are web research, QA testing, spreadsheet cleanup, AI content review, small Python/JavaScript scripts with Codex assistance. I am available 20-35 hours per week and I follow task instructions carefully before submitting judgments.
 ```
 
-## Fiverr Gig 1: Spreadsheet Cleanup
+## Fiverr Gig 1: Ai-Assisted Website Qa And Spreadsheet Cleanup
 
 Title:
 
@@ -36,7 +36,7 @@ Description:
 I will clean a messy spreadsheet and turn it into a clear, usable file. The standard package includes one file, up to 1,000 rows, cleaned headers, duplicate removal or flagging, standardized date/currency/status fields, basic formatting, and a short notes section explaining what changed.
 
 Starter: $49 for a small file or focused cleanup.
-Standard: $99 for one spreadsheet up to 1,000 rows.
+Standard: $149 for one spreadsheet up to 1,000 rows.
 Rush/Larger: $149+ depending on size and turnaround.
 
 Please send the file, the desired format, and which columns matter most before I start.
@@ -62,14 +62,14 @@ Description:
 I will test one website or app flow and return a concise report with findings, severity, screenshots if relevant, and recommended fixes. I focus on issues that block signups, checkout, contact forms, navigation, readability, or buyer trust.
 
 Starter: $49 for one flow and up to 5 findings.
-Standard: $99 for desktop plus mobile or two flows.
+Standard: $149 for desktop plus mobile or two flows.
 Rush/Larger: $149+ for broader testing or faster turnaround.
 ```
 
 ## Direct Pitch
 
 ```text
-Hi, I help with spreadsheet cleanup and website testing. I can deliver a fixed-scope result by 24 hours: clean file/report, notes on what changed, and one revision if needed. My standard package is $99. If you send the file/site/link and desired outcome, I can confirm scope before starting.
+Hi, I help with AI-assisted website QA and spreadsheet cleanup and small automation scripts and AI content fact-checking. I can deliver a fixed-scope result by 24 hours: clean file/report, notes on what changed, and one revision if needed. My standard package is $149. If you send the file/site/link and desired outcome, I can confirm scope before starting.
 ```
 
 ## Proposal First-Line Options

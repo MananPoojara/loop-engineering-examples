@@ -5,7 +5,7 @@ Use this for a fixed-price editing offer when buyers have AI-written articles, p
 ## Offer
 
 ```text
-I review AI-generated content for accuracy, unsupported claims, unclear wording, and missing context. The $99 package covers up to 1,500 words and includes tracked edits plus a short fact-check note.
+I review AI-generated content for accuracy, unsupported claims, unclear wording, and missing context. The $149 rush package covers up to 2,500 words and includes edits plus a short fact-check note.
 ```
 
 ## Review Criteria
@@ -19,9 +19,9 @@ I review AI-generated content for accuracy, unsupported claims, unclear wording,
 
 ## Deliverables
 
-Included in $99:
+Included in $149 rush:
 
-- Up to 1,500 words.
+- Up to 2,500 words.
 - Accuracy review.
 - Rewrite of unclear or risky passages.
 - List of claims that need sources.

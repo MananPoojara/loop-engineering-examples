@@ -9,6 +9,8 @@ from datetime import date, timedelta
 from pathlib import Path
 from urllib.parse import quote_plus
 
+from queue_utils import merge_existing_rows, read_csv
+
 
 PROPOSALS = {
     "spreadsheet cleanup": "I can clean this spreadsheet into a consistent table and add a summary tab so it is usable. The $149 rush version includes standardized headers, duplicate flags, cleaned dates/currency/status fields, a summary tab, and change notes within 24 hours after receiving the file.",
@@ -66,6 +68,8 @@ def write_bid_queue(rows: list[dict[str, str]], output: Path) -> None:
                 "notes": row["notes"],
             }
         )
+
+    bid_rows = merge_existing_rows(bid_rows, read_csv(output), ["platform", "query"])
 
     with output.open("w", newline="") as handle:
         writer = csv.DictWriter(

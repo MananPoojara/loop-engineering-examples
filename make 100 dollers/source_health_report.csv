@@ -1,0 +1,55 @@
+date,priority,source_type,source,url,status,http_status,final_url,domain,elapsed_seconds,note
+2026-07-07,1,AI training,DataAnnotation,https://www.dataannotation.tech/,ok,200,https://www.dataannotation.tech/,dataannotation.tech,0.10,Reachable
+2026-07-07,1,AI training,Outlier,https://outlier.ai/,ok,200,https://outlier.ai/,outlier.ai,0.10,Reachable
+2026-07-07,1,AI training,Appen,https://appen.com/jobs/,ok,200,https://www.appen.com/careers,appen.com,1.17,Reachable
+2026-07-07,1,AI training,TELUS Digital AI Community,https://www.telusdigital.com/careers/ai-community,ok_redirect,200,https://jobs.telusdigital.com/search/jobs?cfm5=AI%20Community&ns_category=ai-community,jobs.telusdigital.com,2.15,Reachable but final domain differs; verify manually before entering personal data
+2026-07-07,1,AI training,OneForma,https://www.oneforma.com/jobs/,ok,200,https://www.oneforma.com/jobs/,oneforma.com,1.04,Reachable
+2026-07-07,1,AI training,RWS TrainAI,https://www.rws.com/artificial-intelligence/train-ai-data-services/trainai-community/,ok,202,https://www.rws.com/artificial-intelligence/train-ai-data-services/trainai-community/,rws.com,0.11,Reachable
+2026-07-07,1,AI training,Alignerr,https://www.alignerr.com/jobs,manual_check,403,https://www.alignerr.com/jobs,alignerr.com,0.14,Site blocks automated checks; open manually
+2026-07-07,1,AI training,Mercor Experts,https://www.mercor.com/experts/,manual_check,403,https://www.mercor.com/experts/,mercor.com,0.10,Site blocks automated checks; open manually
+2026-07-07,1,AI training,Mindrift,https://mindrift.ai/,manual_check,403,https://mindrift.ai/,mindrift.ai,0.44,Site blocks automated checks; open manually
+2026-07-07,1,AI training,Welo Data,https://welodata.ai/join-the-community/,ok,200,https://welodata.ai/join-the-community/,welodata.ai,0.09,Reachable
+2026-07-07,1,AI training,Welocalize/Welo jobs,https://www.welocalize.com/about/,ok,200,https://www.welocalize.com/about/,welocalize.com,0.09,Reachable
+2026-07-07,2,Freelance service,Upwork,https://www.upwork.com/freelance-jobs/,manual_check,403,https://www.upwork.com/freelance-jobs/,upwork.com,0.11,Site blocks automated checks; open manually
+2026-07-07,2,Freelance service,Fiverr,https://www.fiverr.com/start_selling,ok,200,https://www.fiverr.com/start_selling,fiverr.com,1.12,Reachable
+2026-07-07,2,Freelance service,Contra,https://contra.com/independents,ok,200,https://contra.com/#independents,contra.com,0.98,Reachable
+2026-07-07,6,Paid research,Respondent,https://www.respondent.io/become-a-participant,ok,200,https://www.respondent.io/become-a-participant,respondent.io,0.26,Reachable
+2026-07-07,6,Paid research,User Interviews,https://www.userinterviews.com/hello,manual_check,403,https://www.userinterviews.com/hello,userinterviews.com,0.06,Site blocks automated checks; open manually
+2026-07-07,6,Paid testing,UserTesting,https://www.usertesting.com/get-paid-to-test,ok,200,https://www.usertesting.com/get-paid-to-test,usertesting.com,0.18,Reachable
+2026-07-07,6,Paid research,Prolific,https://www.prolific.com/participants,ok,200,https://www.prolific.com/participants,prolific.com,0.14,Reachable
+2026-07-07,4,Remote customer support,Liveops,https://join.liveops.com/,ok,200,https://join.liveops.com/,join.liveops.com,1.56,Reachable
+2026-07-07,4,Remote customer support,Working Solutions,https://jobs.workingsolutions.com/,ok,200,https://jobs.workingsolutions.com/,jobs.workingsolutions.com,1.11,Reachable
+2026-07-07,5,Remote customer support,Arise,https://www.ariseworkfromhome.com/,manual_check,403,https://www.ariseworkfromhome.com/,ariseworkfromhome.com,0.13,Site blocks automated checks; open manually
+2026-07-07,5,Remote customer support,NexRep,https://nexrep.com/agents/,ok,200,https://nexrep.com/agents/,nexrep.com,1.08,Reachable
+2026-07-07,7,Transcription/captioning,Rev,https://www.rev.com/freelancers,ok,200,https://www.rev.com/freelancers,rev.com,0.44,Reachable
+2026-07-07,8,Transcription/captioning,TranscribeMe,https://www.transcribeme.com/freelancers/,ok,200,https://www.transcribeme.com/freelancers/,transcribeme.com,0.44,Reachable
+2026-07-07,8,Microtask,Clickworker,https://www.clickworker.com/clickworker/,ok,200,https://www.clickworker.com/clickworker/,clickworker.com,0.10,Reachable
+2026-07-07,8,Microtask,Toloka,https://toloka.ai/tolokers,redirect,308,https://toloka.ai/tolokers,toloka.ai,0.63,Redirect response; verify final page manually
+2026-07-07,7,Paid research,CloudResearch Connect,https://www.cloudresearch.com/products/connect-for-participants/,manual_check,403,https://www.cloudresearch.com/products/connect-for-participants/,cloudresearch.com,0.16,Site blocks automated checks; open manually
+2026-07-07,6,Paid research,Dscout,https://dscout.com/participate-in-research-studies,ok,200,https://dscout.com/participate-in-research-studies,dscout.com,0.11,Reachable
+2026-07-07,1,AI training,CrowdGen by Appen,https://jobs.lever.co/appen,ok,200,https://jobs.lever.co/appen,jobs.lever.co,0.43,Reachable
+2026-07-07,1,AI training,DataForce Community,https://dataforcecommunity.transperfect.com/,ok,200,https://dataforcecommunity.transperfect.com/,dataforcecommunity.transperfect.com,1.29,Reachable
+2026-07-07,6,Paid testing,uTest,https://www.utest.com/signup,ok,200,https://www.utest.com/signup,utest.com,0.80,Reachable
+2026-07-07,6,Paid testing,Test IO,https://test.io/company/become-a-tester,ok,200,https://test.io/company/become-a-tester,test.io,0.15,Reachable
+2026-07-07,6,Paid testing,Testlio,https://www.testlio.com/join-the-community,ok,200,https://www.testlio.com/join-the-community,testlio.com,0.12,Reachable
+2026-07-07,1,AI training,Handshake AI,https://joinhandshake.com/ai/opportunities,manual_check,403,https://joinhandshake.com/ai/opportunities,joinhandshake.com,0.14,Site blocks automated checks; open manually
+2026-07-07,1,AI training,Turing AI Work,https://work.turing.com/,error,,https://work.turing.com/,work.turing.com,0.10,[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate (_ssl.c:1007)
+2026-07-07,1,AI training,Meridial Expert Network,https://www.meridial.ai/,ok,200,https://www.meridial.ai/,meridial.ai,0.26,Reachable
+2026-07-07,1,AI training,Meridial current roles,https://job-boards.eu.greenhouse.io/agency,ok,200,https://job-boards.eu.greenhouse.io/agency,job-boards.eu.greenhouse.io,0.35,Reachable
+2026-07-07,2,AI training,e2f careers,https://e2finc.hrmdirect.com/employment/job-openings.php?search=true,ok,200,https://e2finc.hrmdirect.com/employment/job-openings.php?search=true&cust_sort1=247739,e2finc.hrmdirect.com,2.02,Reachable
+2026-07-07,2,AI tasks,Remotasks,https://www.remotasks.com/signup,ok,200,https://www.remotasks.com/en/signup,remotasks.com,1.12,Reachable
+2026-07-07,2,AI tasks,Remotasks data science experts,https://www.remotasks.com/en/projects/data-science-experts-remotasks,ok,200,https://www.remotasks.com/en/projects/data-science-experts-remotasks,remotasks.com,0.38,Reachable
+2026-07-07,3,AI tasks,Remotasks chatbot training,https://www.remotasks.com/projects/us-acquisition,ok,200,https://www.remotasks.com/en/projects/us-acquisition,remotasks.com,0.73,Reachable
+2026-07-07,1,Expert network,GLG Experts,https://glg.com/for-experts,ok,200,https://glg.com/for-experts,glg.com,0.12,Reachable
+2026-07-07,1,Expert network,Guidepoint Advisors,https://new.guidepointglobaladvisors.com/apply/becomeanadvisor,manual_check,403,https://new.guidepointglobaladvisors.com/apply/becomeanadvisor,new.guidepointglobaladvisors.com,0.71,Site blocks automated checks; open manually
+2026-07-07,1,Expert network,Maven Consultant,https://www.maven.co/become-a-consultant-sign-up,ok,200,https://www.maven.co/become-a-consultant-sign-up,maven.co,0.47,Reachable
+2026-07-07,1,Expert network,Atheneum Expert Network,https://www.atheneum.ai/network,ok,200,https://www.atheneum.ai/network,atheneum.ai,0.27,Reachable
+2026-07-07,1,Expert network,NewtonX Professionals,https://www.newtonx.com/for-professionals/,ok,200,https://www.newtonx.com/for-professionals/,newtonx.com,1.01,Reachable
+2026-07-07,1,Expert network,VISASQ Coleman Experts,https://www.colemanrg.com/experts/,ok,200,https://www.colemanrg.com/experts/,colemanrg.com,0.39,Reachable
+2026-07-07,1,Expert network,Third Bridge Experts,https://www.thirdbridge.com/en-us/experts,ok,200,https://www.thirdbridge.com/en-us/experts,thirdbridge.com,0.71,Reachable
+2026-07-07,5,Paid research,FocusGroup.com,https://www.focusgroup.com/,ok,200,https://www.focusgroup.com/,focusgroup.com,1.63,Reachable
+2026-07-07,5,Paid research,L&E Opinions,https://www.leopinions.com/,ok,200,https://www.leopinions.com/,leopinions.com,0.28,Reachable
+2026-07-07,4,Paid research,L&E Medical Panel,https://www.leopinions.com/medical-panel/,ok,200,https://www.leopinions.com/medical-panel/,leopinions.com,0.42,Reachable
+2026-07-07,5,Paid research,Fieldwork,https://www.fieldwork.com/join/,ok,200,https://www.fieldwork.com/join/,fieldwork.com,0.18,Reachable
+2026-07-07,5,Paid research,Sago Focus Group,https://sago.com/en/get-in-touch/join-our-panel/,ok,200,https://sago.com/en/get-in-touch/join-our-panel/,sago.com,1.91,Reachable
+2026-07-07,5,Paid research,User Research International,https://www.uriux.com/participate/,ok,200,https://www.uriux.com/participate/,uriux.com,2.19,Reachable

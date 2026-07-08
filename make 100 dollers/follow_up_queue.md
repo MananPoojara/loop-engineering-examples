@@ -1,4 +1,4 @@
-# Follow-Up Queue - 2026-07-03
+# Follow-Up Queue - 2026-07-07
 
 Follow up only on real proposals, applications, and replies. If there is no due follow-up, send more first-touch bids from `execution_sprint.md`.
 
@@ -9,6 +9,10 @@ Follow up only on real proposals, applications, and replies. If there is no due 
 ## Direct Offer Follow-Ups
 
 - No due direct-offer follow-ups.
+
+## Prospect Follow-Ups
+
+- No due named-prospect follow-ups.
 
 ## Tracker Follow-Ups
 

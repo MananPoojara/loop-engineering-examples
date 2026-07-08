@@ -1,6 +1,6 @@
 # $100/day Income Search Playbook
 
-Last researched: 2026-07-03
+Last researched: 2026-07-07
 
 Goal: build a realistic path to $100/day from any legitimate source. This is not a guarantee of income. It is an execution plan based on current published pay ranges, platform rules, and risk checks.
 
@@ -21,11 +21,11 @@ Assumptions:
 | 6 | Delivery backup | Amazon Flex advertises $18-$25/hr; Instacart and DoorDash vary widely. | 4-8 hours depending on market and expenses. | Fast if approved. | Vehicle cost can destroy net pay; use as backup only. |
 | 7 | Care, pet sitting, and dog walking | Care.com city rates often sit around $18-$24/hr; Rover can work if you build repeat clients. | 5-6 hours care work, or stacked pet care. | Medium. | Background checks, trust, repeat-client ramp. |
 
-The expanded source database is in [source_database.csv](/home/server/Downloads/make_100Doller_day/source_database.csv). The first-week execution order is in [first_week_action_queue.md](/home/server/Downloads/make_100Doller_day/first_week_action_queue.md), the accept/reject rules are in [decision_rules.md](/home/server/Downloads/make_100Doller_day/decision_rules.md), and the skill/assets route selector is in [route_selector.md](/home/server/Downloads/make_100Doller_day/route_selector.md). Use [application_checklists.md](/home/server/Downloads/make_100Doller_day/application_checklists.md) while applying, and [execution_packets.md](/home/server/Downloads/make_100Doller_day/execution_packets.md) when you are ready to run a specific lane.
+The first-submission workbench is in [submission_workbench_2026-07-07.md](submission_workbench_2026-07-07.md). The immediate submission queue is in [submit_next_12_2026-07-07.md](submit_next_12_2026-07-07.md). Named direct-offer targets are in [named_outreach_targets_2026-07-07.md](named_outreach_targets_2026-07-07.md), with a CSV copy in [named_outreach_targets_2026-07-07.csv](named_outreach_targets_2026-07-07.csv). The focused apply-now queue is in [apply_now_batch_2026-07-07.md](apply_now_batch_2026-07-07.md), with a CSV copy in [apply_now_batch_2026-07-07.csv](apply_now_batch_2026-07-07.csv). Higher-ticket expert-call and research-panel sources are in [high_ticket_sources_2026-07-07.md](high_ticket_sources_2026-07-07.md). The broader live-searched work targets are in [live_work_leads.md](live_work_leads.md), with the dated research snapshot in [live_work_leads_2026-07-07.md](live_work_leads_2026-07-07.md) and the machine-readable list in [live_work_leads.csv](live_work_leads.csv). The expanded source database is in [source_database.csv](source_database.csv). The first-week execution order is in [first_week_action_queue.md](first_week_action_queue.md), the accept/reject rules are in [decision_rules.md](decision_rules.md), and the skill/assets route selector is in [route_selector.md](route_selector.md). Use [application_checklists.md](application_checklists.md) while applying, and [execution_packets.md](execution_packets.md) when you are ready to run a specific lane.
 
-For the default remote profile, the scorer currently ranks fixed-service freelancing first. Use [fixed_service_bid_pack.md](/home/server/Downloads/make_100Doller_day/fixed_service_bid_pack.md) and the sample deliverables in [samples/](/home/server/Downloads/make_100Doller_day/samples) to pitch $99-$149 jobs. The $149 rush/package version is the one designed to clear the $100 net target after reserves.
+For the default remote profile, the scorer currently ranks fixed-service freelancing first. Use [fixed_service_bid_pack.md](fixed_service_bid_pack.md) and the sample deliverables in [samples/](samples) to pitch $99-$149 jobs. The $149 rush/package version is the one designed to clear the $100 net target after reserves.
 
-To rank the source database against your own profile, edit [user_profile_template.csv](/home/server/Downloads/make_100Doller_day/user_profile_template.csv) and run:
+To rank the source database against your own profile, edit [user_profile_template.csv](user_profile_template.csv) and run:
 
 ```bash
 python3 route_score.py --profile user_profile_template.csv
@@ -49,7 +49,7 @@ To generate a progress report from the tracker, source database, profit results,
 python3 progress_dashboard.py --evidence-log evidence_log.csv --output progress_dashboard.md
 ```
 
-The dashboard separates logged income from verified income. The $100/day goal is not complete until [evidence_log.csv](/home/server/Downloads/make_100Doller_day/evidence_log.csv) contains verified proof totaling at least $100 net for a real day.
+The dashboard separates logged income from verified income. The $100/day goal is not complete until [evidence_log.csv](evidence_log.csv) contains verified proof totaling at least $100 net for a real day.
 
 To generate live search links and a first fixed-service bid queue, run:
 
@@ -57,10 +57,22 @@ To generate live search links and a first fixed-service bid queue, run:
 python3 generate_search_links.py --links generated_search_links.md --bid-queue bid_queue.csv
 ```
 
-To generate profile and gig copy for Upwork/Fiverr/Contra/AI-training applications, edit [profile_assets_input.csv](/home/server/Downloads/make_100Doller_day/profile_assets_input.csv) and run:
+To generate profile and gig copy for Upwork/Fiverr/Contra/AI-training applications, edit [profile_assets_input.csv](profile_assets_input.csv) and run:
 
 ```bash
 python3 generate_profile_assets.py --input profile_assets_input.csv --output profile_assets.md
+```
+
+To generate truthful draft answers and assessment guardrails for AI-training, paid-research, and support applications, run:
+
+```bash
+python3 generate_application_answer_pack.py --input profile_assets_input.csv --output application_answer_pack.md
+```
+
+To check whether laptop-actionable official source URLs still resolve before spending application time, run:
+
+```bash
+python3 check_source_health.py --sources source_database.csv --csv-output source_health_report.csv --md-output source_health_report.md --timeout 4 --source-types "AI tasks,AI training,Expert network,Freelance service,Paid research,Paid testing,Remote customer support,Transcription/captioning,Microtask"
 ```
 
 To regenerate the whole daily operating system in one command, run:
@@ -69,31 +81,38 @@ To regenerate the whole daily operating system in one command, run:
 python3 run_daily_system.py
 ```
 
-Then open [RUN_TODAY.md](/home/server/Downloads/make_100Doller_day/RUN_TODAY.md), [today_priority_plan.md](/home/server/Downloads/make_100Doller_day/today_priority_plan.md), [today_outbound_batch.md](/home/server/Downloads/make_100Doller_day/today_outbound_batch.md), [direct_offer_pack.md](/home/server/Downloads/make_100Doller_day/direct_offer_pack.md), [execution_sprint.md](/home/server/Downloads/make_100Doller_day/execution_sprint.md), [follow_up_queue.md](/home/server/Downloads/make_100Doller_day/follow_up_queue.md), and [conversion_dashboard.md](/home/server/Downloads/make_100Doller_day/conversion_dashboard.md).
+Then open [RUN_TODAY.md](RUN_TODAY.md), [submission_workbench_2026-07-07.md](submission_workbench_2026-07-07.md), [submit_next_12_2026-07-07.md](submit_next_12_2026-07-07.md), [apply_now_batch_2026-07-07.md](apply_now_batch_2026-07-07.md), [high_ticket_sources_2026-07-07.md](high_ticket_sources_2026-07-07.md), [live_work_leads.md](live_work_leads.md), [today_priority_plan.md](today_priority_plan.md), [today_outbound_batch.md](today_outbound_batch.md), [prospect_capture_queue.md](prospect_capture_queue.md), [queue_consistency_report.md](queue_consistency_report.md), [direct_offer_pack.md](direct_offer_pack.md), [portfolio_proof_packet.md](portfolio_proof_packet.md), [reply_to_payment_playbook.md](reply_to_payment_playbook.md), [fulfillment_kits.md](fulfillment_kits.md), [application_answer_pack.md](application_answer_pack.md), [source_health_report.md](source_health_report.md), [execution_sprint.md](execution_sprint.md), [follow_up_queue.md](follow_up_queue.md), and [conversion_dashboard.md](conversion_dashboard.md).
 
-The daily priority plan uses [cash_speed_matrix.csv](/home/server/Downloads/make_100Doller_day/cash_speed_matrix.csv) to separate urgent-cash routes from slower pipeline routes. That matters because some high-value routes, such as Fiverr or Respondent, may be useful but are not same-day cash.
+The daily priority plan uses [cash_speed_matrix.csv](cash_speed_matrix.csv) to separate urgent-cash routes from slower pipeline routes. That matters because some high-value routes, such as Fiverr or Respondent, may be useful but are not same-day cash.
 
-The direct-offer lane uses [direct_offer_templates.csv](/home/server/Downloads/make_100Doller_day/direct_offer_templates.csv) to generate [direct_offer_pack.md](/home/server/Downloads/make_100Doller_day/direct_offer_pack.md) and [direct_outreach_queue.csv](/home/server/Downloads/make_100Doller_day/direct_outreach_queue.csv). This is the fastest non-platform lane because it can be sent to warm contacts, local groups, or direct email without waiting for marketplace approval.
+The direct-offer lane uses [direct_offer_templates.csv](direct_offer_templates.csv) to generate [direct_offer_pack.md](direct_offer_pack.md) and [direct_outreach_queue.csv](direct_outreach_queue.csv). This is the fastest non-platform lane because it can be sent to warm contacts, founder communities, LinkedIn, or direct email without waiting for marketplace approval.
 
-The prospect batch uses [prospect_sources.csv](/home/server/Downloads/make_100Doller_day/prospect_sources.csv) and [prospect_settings.csv](/home/server/Downloads/make_100Doller_day/prospect_settings.csv) to generate [today_outbound_batch.md](/home/server/Downloads/make_100Doller_day/today_outbound_batch.md) and [today_outbound_batch.csv](/home/server/Downloads/make_100Doller_day/today_outbound_batch.csv). Edit `prospect_settings.csv` with your city or metro before doing local searches.
+The conversion assets use [portfolio_proof_packet.md](portfolio_proof_packet.md) when a prospect asks for examples and [reply_to_payment_playbook.md](reply_to_payment_playbook.md) when a prospect asks how to start, objects to price, asks for unpaid custom work, or needs a safe payment/milestone path.
+
+The prospect batch uses [prospect_sources.csv](prospect_sources.csv) and [prospect_settings.csv](prospect_settings.csv) to generate [today_outbound_batch.md](today_outbound_batch.md) and [today_outbound_batch.csv](today_outbound_batch.csv). For laptop-only work, keep `prospect_settings.csv` focused on remote searches unless you choose to target a specific city.
+
+The prospect capture layer uses [prospect_capture_queue.md](prospect_capture_queue.md) and [prospect_capture_queue.csv](prospect_capture_queue.csv) to record the exact prospect name, URL, contact path, personalization note, and send status for each outbound search result. The follow-up manager includes these named prospects in [follow_up_queue.md](follow_up_queue.md) and [conversion_dashboard.md](conversion_dashboard.md), and [queue_consistency_report.md](queue_consistency_report.md) checks whether prospect, outbound, and direct-offer rows agree after logging.
+
+The fulfillment kit uses [fulfillment_kits.md](fulfillment_kits.md) and templates in [deliverables/](deliverables) so a reply can become a scoped $149 job instead of a vague conversation.
 
 To log execution evidence without hand-editing CSVs:
 
 ```bash
 python3 action_logger.py mark-bid --row 1 --status sent --note "JOB_URL" --add-tracker-row
 python3 action_logger.py mark-outbound --row 1 --status sent --note "CONTACT_OR_GROUP" --add-tracker-row
+python3 action_logger.py mark-prospect --row 1 --status sent --prospect-name "NAME" --prospect-url "URL" --contact-path "CONTACT_PATH" --personalization-note "WHY_THIS_FITS" --add-tracker-row
 python3 action_logger.py mark-direct --row 1 --status sent --note "CONTACT_OR_GROUP" --add-tracker-row
 python3 action_logger.py log-income --channel "Freelance service" --platform Upwork --offer "Spreadsheet cleanup" --gross 149 --net 109.57 --hours 3 --paid
 python3 action_logger.py log-evidence --channel "Freelance service" --platform Upwork --offer "Spreadsheet cleanup" --evidence-type "platform receipt" --evidence-reference "screenshot-or-transaction-id" --gross 149 --net 109.57 --hours 3
 ```
 
-Use [evidence_checklist.md](/home/server/Downloads/make_100Doller_day/evidence_checklist.md) before marking any income as verified.
+Use [evidence_checklist.md](evidence_checklist.md) before marking any income as verified.
 
-Sample profiles are available in [profiles/](/home/server/Downloads/make_100Doller_day/profiles):
-- [expert_remote.csv](/home/server/Downloads/make_100Doller_day/profiles/expert_remote.csv)
-- [local_fast_cash.csv](/home/server/Downloads/make_100Doller_day/profiles/local_fast_cash.csv)
-- [vehicle_delivery.csv](/home/server/Downloads/make_100Doller_day/profiles/vehicle_delivery.csv)
-- [remote_no_special_skill.csv](/home/server/Downloads/make_100Doller_day/profiles/remote_no_special_skill.csv)
+Sample profiles are available in [profiles/](profiles):
+- [expert_remote.csv](profiles/expert_remote.csv)
+- [local_fast_cash.csv](profiles/local_fast_cash.csv)
+- [vehicle_delivery.csv](profiles/vehicle_delivery.csv)
+- [remote_no_special_skill.csv](profiles/remote_no_special_skill.csv)
 
 ## Decision
 

@@ -8,6 +8,7 @@ import csv
 from datetime import date, timedelta
 from pathlib import Path
 
+from queue_utils import merge_existing_rows
 from route_score import load_profile
 
 
@@ -85,6 +86,9 @@ def write_pack(output: Path, rows: list[dict[str, str]], today: date) -> None:
     lines.append("")
     lines.append("Sell one narrow $149 rush service. Confirm scope before starting. Log the message, reply, booking, payment, and proof.")
     lines.append("")
+    lines.append("Before accepting a job, open `fulfillment_kits.md` and use the matching deliverable template.")
+    lines.append("If the prospect asks for examples, send the matching sample from `portfolio_proof_packet.md`. If they ask how to start, use `reply_to_payment_playbook.md`.")
+    lines.append("")
 
     for index, row in enumerate(rows, start=1):
         lines.append(f"## {index}. {row['offer']}")
@@ -120,6 +124,15 @@ def write_pack(output: Path, rows: list[dict[str, str]], today: date) -> None:
     lines.append("```")
     lines.append("")
 
+    lines.append("## Fulfillment Kit")
+    lines.append("")
+    lines.append("- Website QA: `deliverables/website_qa_report_template.md`")
+    lines.append("- Spreadsheet cleanup: `deliverables/spreadsheet_cleanup_change_log.md`")
+    lines.append("- Small automation or bug triage: `deliverables/automation_triage_report.md`")
+    lines.append("- AI content fact-checking: `deliverables/content_fact_check_report.md`")
+    lines.append("- Lead research: `deliverables/lead_research_template.csv`")
+    lines.append("")
+
     lines.append("## Safety")
     lines.append("")
     lines.append("- Do not accept checks from strangers for direct work.")
@@ -142,7 +155,8 @@ def main() -> None:
     today = date.today()
     rows = eligible_rows(read_csv(Path(args.templates)), load_profile(Path(args.profile)))
     write_pack(Path(args.pack), rows, today)
-    write_csv(Path(args.queue), queue_rows(rows, today), QUEUE_FIELDS)
+    queued = merge_existing_rows(queue_rows(rows, today), read_csv(Path(args.queue)), ["offer"])
+    write_csv(Path(args.queue), queued, QUEUE_FIELDS)
     print(f"wrote {args.queue}")
 
 

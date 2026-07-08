@@ -5,7 +5,7 @@ Use this as a proof-of-work sample for Upwork, Fiverr, Contra, local businesses,
 ## Offer
 
 ```text
-I clean messy spreadsheets and turn them into a usable table plus a simple summary. Standard $99 package covers one spreadsheet up to 1,000 rows, duplicate cleanup, column standardization, formatting, and a short summary tab.
+I clean messy spreadsheets and turn them into a usable table plus a simple summary. The $149 rush package covers one spreadsheet up to 1,000 rows, duplicate cleanup, column standardization, formatting, and a short summary tab within 24 hours after scope is confirmed.
 ```
 
 ## Before
@@ -41,7 +41,7 @@ Ask the buyer for:
 - Any rows that should not be changed.
 - Desired deadline.
 
-## $99 Scope
+## $149 Rush Scope
 
 Included:
 

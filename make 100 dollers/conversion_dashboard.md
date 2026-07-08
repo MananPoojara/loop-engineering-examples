@@ -1,4 +1,4 @@
-# Conversion Dashboard - 2026-07-03
+# Conversion Dashboard - 2026-07-07
 
 ## Bid Funnel
 
@@ -12,13 +12,13 @@
 
 ## Direct Offer Funnel
 
-- Direct rows: 4
+- Direct rows: 5
 - Sent or progressed: 0
 - Replies: 0 (0.0%)
 - Booked: 0 (0.0%)
 - Paid: 0 (0.0%)
 
-- not_started: 4
+- not_started: 5
 
 ## Outbound Batch Funnel
 
@@ -30,9 +30,19 @@
 
 - not_started: 20
 
+## Named Prospect Funnel
+
+- Prospect rows: 40
+- Sent or progressed: 0
+- Replies: 0 (0.0%)
+- Booked: 0 (0.0%)
+- Paid: 0 (0.0%)
+
+- not_started: 40
+
 ## Tracker Funnel
 
-- not_started: 41
+- not_started: 22
 
 ## Evidence
 

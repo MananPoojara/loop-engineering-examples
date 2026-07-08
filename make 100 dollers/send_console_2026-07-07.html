@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>$100/day Send Console - 2026-07-07</title>
+  <style>
+    :root {
+      --bg: #f3f1ea;
+      --ink: #1f2328;
+      --muted: #59616d;
+      --line: #cfc8bb;
+      --panel: #fffdf8;
+      --panel-2: #ebe5d8;
+      --accent: #0f766e;
+      --accent-2: #b42318;
+      --button: #1f2328;
+      --button-ink: #fffdf8;
+      --shadow: 0 14px 35px rgba(31, 35, 40, 0.12);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background:
+        linear-gradient(90deg, rgba(31, 35, 40, 0.05) 1px, transparent 1px),
+        linear-gradient(rgba(31, 35, 40, 0.04) 1px, transparent 1px),
+        var(--bg);
+      background-size: 32px 32px;
+      color: var(--ink);
+      font-family: Georgia, "Times New Roman", serif;
+      line-height: 1.45;
+    }
+
+    header {
+      border-bottom: 1px solid var(--line);
+      background: rgba(255, 253, 248, 0.88);
+      backdrop-filter: blur(10px);
+      position: sticky;
+      top: 0;
+      z-index: 3;
+    }
+
+    .wrap {
+      width: min(1180px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    .topbar {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 18px;
+      align-items: center;
+      padding: 18px 0;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(1.45rem, 3vw, 2.25rem);
+      letter-spacing: 0;
+      line-height: 1.05;
+    }
+
+    .status {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: flex-end;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.82rem;
+    }
+
+    .pill {
+      border: 1px solid var(--line);
+      background: var(--panel);
+      padding: 7px 9px;
+      white-space: nowrap;
+    }
+
+    main { padding: 26px 0 48px; }
+
+    .instructions {
+      display: grid;
+      grid-template-columns: 1.3fr 0.7fr;
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    .notice, .mini-panel {
+      border: 1px solid var(--line);
+      background: var(--panel);
+      box-shadow: var(--shadow);
+      padding: 16px;
+    }
+
+    .notice strong {
+      color: var(--accent-2);
+      font-weight: 700;
+    }
+
+    .mini-panel h2,
+    .card h2 {
+      margin: 0 0 8px;
+      font-size: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 0;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    .mini-panel ol {
+      margin: 0;
+      padding-left: 22px;
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      border: 1px solid var(--line);
+      background: var(--panel);
+      box-shadow: var(--shadow);
+      padding: 16px;
+      min-width: 0;
+    }
+
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .meta a {
+      color: var(--accent);
+      text-decoration-thickness: 1px;
+      text-underline-offset: 3px;
+      overflow-wrap: anywhere;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 250px;
+      resize: vertical;
+      border: 1px solid var(--line);
+      background: #fffaf0;
+      color: var(--ink);
+      padding: 12px;
+      font: 0.92rem/1.45 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    button, .button-link {
+      border: 1px solid var(--button);
+      background: var(--button);
+      color: var(--button-ink);
+      padding: 9px 11px;
+      font: 0.82rem/1 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      min-height: 36px;
+    }
+
+    button.secondary, .button-link.secondary {
+      background: var(--panel-2);
+      color: var(--ink);
+      border-color: var(--line);
+    }
+
+    button:hover, .button-link:hover { filter: brightness(0.94); }
+
+    .log {
+      margin-top: 10px;
+      padding: 10px;
+      background: #15181d;
+      color: #f6f0e5;
+      overflow-x: auto;
+      font: 0.76rem/1.45 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      white-space: pre-wrap;
+    }
+
+    .toast {
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      background: var(--ink);
+      color: var(--button-ink);
+      padding: 10px 12px;
+      font: 0.84rem/1 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      transform: translateY(80px);
+      transition: transform 160ms ease;
+      z-index: 10;
+    }
+
+    .toast.show { transform: translateY(0); }
+
+    @media (max-width: 860px) {
+      .topbar,
+      .instructions,
+      .grid {
+        grid-template-columns: 1fr;
+      }
+
+      .status { justify-content: flex-start; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap topbar">
+      <h1>$100/day Send Console</h1>
+      <div class="status">
+        <span class="pill">Verified net: $0.00</span>
+        <span class="pill">Target: 1 paid $149 QA job</span>
+        <span class="pill">Send first, then log</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="instructions">
+      <div class="notice">
+        <strong>Rule:</strong> send one message per target through a public channel, then log it. Do not claim a full audit is complete. These are quick first-pass observations designed to start a paid conversation.
+      </div>
+      <div class="mini-panel">
+        <h2>Order</h2>
+        <ol>
+          <li>Leapd email</li>
+          <li>PoweredADHD X or Instagram</li>
+          <li>QRhubly LinkedIn or X</li>
+          <li>Then the BetaList targets</li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="grid" id="cards"></section>
+  </main>
+
+  <div class="toast" id="toast">Copied</div>
+
+  <script>
+    const targets = [
+      {
+        name: "Leapd",
+        contact: "hello@leapd.ai",
+        links: [
+          ["Website", "https://www.leapd.ai/"],
+          ["X", "https://x.com/LeapdAI"],
+          ["LinkedIn", "https://www.linkedin.com/company/leapd"]
+        ],
+        subject: "Quick QA notes for Leapd",
+        message: `Hi - I took a quick first pass at Leapd. Three things stood out:
+
+1. "AI that runs your business" is a strong promise, but it is broad enough to trigger skepticism. The page should quickly prove what the first cycle actually does.
+2. The numbers are impressive: businesses running, posts shipped, emails sent, prospects qualified, ads running. I would connect those numbers to one buyer outcome.
+3. The named agents and testimonials create momentum, but a skeptical founder may need a simple "first 24 hours" timeline before trusting the automation.
+
+I can turn this into a 24-hour QA teardown with screenshots, trust-gap notes, first-run friction, and 10 prioritized fixes for $149.`
+      },
+      {
+        name: "PoweredADHD",
+        contact: "X or Instagram",
+        links: [
+          ["Website", "https://poweredadhd.com/"],
+          ["X", "https://x.com/PwrdADHD"],
+          ["Instagram", "https://www.instagram.com/powered.adhd/"]
+        ],
+        subject: "Quick QA notes for PoweredADHD",
+        message: `Hi Florin - I took a quick first pass at PoweredADHD. Three things stood out:
+
+1. The positioning is useful, but "builders", founders, operators, freelancers, and ADHD-aware users appear close together, so the first-time visitor may not know which identity the page is really converting.
+2. The tools sound valuable, but task breakdown, focus reading, document clarity, saved workspace, courses, topics, and tools create choice before the user sees one simple first action.
+3. The medical disclaimer is needed, but the stronger trust signal would be a before/after: messy input -> one clear next step.
+
+I can turn this into a 24-hour QA teardown with screenshots, severity labels, and 10 prioritized fixes for $149.`
+      },
+      {
+        name: "QRhubly",
+        contact: "LinkedIn or X",
+        links: [
+          ["Website", "https://qrhubly.com/"],
+          ["LinkedIn", "https://www.linkedin.com/company/qrhubly/"],
+          ["X", "https://x.com/QRhubly"]
+        ],
+        subject: "Quick QA notes for QRhubly",
+        message: `Hi - I took a quick first pass at QRhubly. Three things stood out:
+
+1. Static vs dynamic is the core monetization point. It is on the page, but it should be impossible to miss before someone downloads a static code.
+2. "No account needed" is a strong acquisition hook, but it can also postpone signup unless the dynamic benefit appears right at the download moment.
+3. The use cases are concrete: menus, flyers, dashboards, scan analytics. I would push one high-value use case first instead of making every option feel equal.
+
+I can turn this into a 24-hour QA teardown with screenshots, conversion friction, pricing/signup notes, and 10 prioritized fixes for $149.`
+      },
+      {
+        name: "Kandidate AI",
+        contact: "BetaList or product site",
+        links: [
+          ["BetaList", "https://betalist.com/startups/kandidate-ai"],
+          ["Website", "https://kandidate.ai/"]
+        ],
+        subject: "Quick QA notes for Kandidate AI",
+        message: `Hi Manish - I found Kandidate AI on BetaList. Quick first-pass notes:
+
+1. This is a trust-heavy flow because users are giving career/CV data and reading visa-related guidance. The page should answer privacy and data-use concerns before upload/signup.
+2. The EU Blue Card estimate is valuable, but the "not legal advice" framing needs to protect you without making the result feel weak.
+3. The cleanest conversion path seems to be: upload CV -> see fit/gaps -> apply to matched jobs. Anything before that path should earn its place.
+
+I can turn this into a 24-hour QA teardown with screenshots, trust-gap notes, CTA friction, and 10 prioritized fixes for $149.`
+      },
+      {
+        name: "Vayan AI",
+        contact: "BetaList or product site",
+        links: [
+          ["BetaList", "https://betalist.com/startups/vayan-ai"],
+          ["Website", "https://vayanai.com/"]
+        ],
+        subject: "Quick QA notes for Vayan AI",
+        message: `Hi Nitish - I found Vayan AI on BetaList and took a quick first pass. Three notes:
+
+1. No-code AI agents need to prove safety and specificity fast. "Automate repetitive work" is useful, but one concrete workflow would reduce confusion faster.
+2. A buyer may hesitate before connecting apps or APIs. The page should reduce integration risk before the setup CTA.
+3. Role-based examples could help: support lead, founder, sales operator, ops manager. A generic automation promise may be too broad for first conversion.
+
+I can turn this into a 24-hour QA teardown with screenshots, onboarding friction, trust gaps, and 10 prioritized fixes for $149.`
+      },
+      {
+        name: "StewAI",
+        contact: "BetaList or product site",
+        links: [
+          ["BetaList", "https://betalist.com/startups/stewai"],
+          ["Website", "https://stewai.com/"]
+        ],
+        subject: "Quick QA notes for StewAI",
+        message: `Hi Christian - I found StewAI on BetaList. Quick first-pass notes:
+
+1. "Build AI workflows without code" is attractive but crowded, so the page needs one concrete workflow example immediately.
+2. The first buyer question is probably: "What can I build in the first 5 minutes?" I would make that answer visible before abstract platform language.
+3. If workflows can be shared, public templates or examples may convert better than a feature list.
+
+I can turn this into a 24-hour QA teardown with screenshots, onboarding friction, value-prop notes, and 10 prioritized fixes for $149.`
+      },
+      {
+        name: "SaaS Design",
+        contact: "BetaList or product site",
+        links: [
+          ["BetaList", "https://betalist.com/startups/saas-design"]
+        ],
+        subject: "Quick QA notes for SaaS Design",
+        message: `Hi - I found SaaS Design on BetaList. Quick first-pass notes:
+
+1. The Claude Code/Cursor/Codex angle is strong, but the page should show the exact before/after of adding the system to a repo.
+2. Developers will worry about lock-in and maintainability. "Customizable" is stronger if backed by concrete repo-level proof.
+3. React, Vue, HTML, designers, and developers are all plausible buyers. The first CTA should segment or prioritize one path quickly.
+
+I can turn this into a 24-hour QA teardown with screenshots, developer-trust gaps, CTA friction, and 10 prioritized fixes for $149.`
+      },
+      {
+        name: "Alsona",
+        contact: "BetaList or product site",
+        links: [
+          ["BetaList", "https://betalist.com/startups/alsona"]
+        ],
+        subject: "Quick QA notes for Alsona",
+        message: `Hi - I found Alsona on BetaList. Quick first-pass notes:
+
+1. Buyers are already skeptical of AI outbound, so the page needs proof that personalization is based on real intent rather than generic variables.
+2. "Scores leads" and "context-aware messaging" would land better with a concrete example: source signal -> score -> message.
+3. The booked-meeting promise is strong, but I would clarify whether Alsona handles only outbound or also reply triage and handoff.
+
+I can turn this into a 24-hour QA teardown with screenshots, trust-gap notes, CTA friction, and 10 prioritized fixes for $149.`
+      }
+    ];
+
+    const cards = document.getElementById("cards");
+    const toast = document.getElementById("toast");
+
+    function logCommand(target) {
+      return `python3 action_logger.py log-action --channel "Direct offer" --platform "Direct" --action "Sent personalized $149 QA pitch to ${target.name} via ${target.contact}" --offer "AI-assisted website QA rush" --expected-pay 149 --status sent --next-follow-up 2026-07-08`;
+    }
+
+    function showToast(text) {
+      toast.textContent = text;
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 1100);
+    }
+
+    async function copyText(text, label) {
+      await navigator.clipboard.writeText(text);
+      showToast(label);
+    }
+
+    function mailto(target) {
+      return `mailto:${target.contact}?subject=${encodeURIComponent(target.subject)}&body=${encodeURIComponent(target.message)}`;
+    }
+
+    targets.forEach((target, index) => {
+      const card = document.createElement("article");
+      card.className = "card";
+      const log = logCommand(target);
+      card.innerHTML = `
+        <h2>${index + 1}. ${target.name}</h2>
+        <div class="meta">
+          <span>${target.contact}</span>
+          ${target.links.map(([label, url]) => `<a href="${url}" target="_blank" rel="noreferrer">${label}</a>`).join("")}
+        </div>
+        <textarea readonly>${target.message}</textarea>
+        <div class="actions">
+          <button type="button" data-copy-message="${index}">Copy message</button>
+          <button type="button" class="secondary" data-copy-log="${index}">Copy log command</button>
+          ${target.contact.includes("@") ? `<a class="button-link secondary" href="${mailto(target)}">Open email</a>` : ""}
+        </div>
+        <div class="log">${log}</div>
+      `;
+      cards.appendChild(card);
+    });
+
+    document.addEventListener("click", (event) => {
+      const messageButton = event.target.closest("[data-copy-message]");
+      const logButton = event.target.closest("[data-copy-log]");
+      if (messageButton) {
+        const target = targets[Number(messageButton.dataset.copyMessage)];
+        copyText(target.message, "Message copied");
+      }
+      if (logButton) {
+        const target = targets[Number(logButton.dataset.copyLog)];
+        copyText(logCommand(target), "Log command copied");
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,4 +1,4 @@
 key,value,notes
-location,United States,Replace with your city or metro for local prospect searches
+location,remote US,Replace with your city or metro for local prospect searches
 daily_direct_rows,20,Number of outbound rows to generate
 rows_per_offer,5,Rows to generate for each direct offer before rotating

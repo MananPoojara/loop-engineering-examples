@@ -1,6 +1,6 @@
 # Portfolio Sample: Website Testing Report
 
-Use this to show buyers what they receive from a $99-$149 website/app testing offer.
+Use this to show buyers what they receive from a $149 rush website/app testing offer.
 
 ## Offer
 
@@ -38,13 +38,13 @@ Home page -> product page -> cart -> checkout -> confirmation
 
 ## Deliverables
 
-Included in $49 starter:
+Included in small starter:
 
 - One flow.
 - Up to 5 findings.
 - Short written report.
 
-Included in $99 full:
+Included in $149 rush:
 
 - Two flows or desktop plus mobile.
 - Up to 15 findings.

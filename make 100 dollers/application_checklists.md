@@ -27,6 +27,8 @@ Never share:
 
 ## AI Training Applications
 
+Open [application_answer_pack.md](application_answer_pack.md) before submitting forms or assessments. Use it as draft language only, and replace anything that is not true for you.
+
 Use this structure:
 
 - Top skills: [writing/coding/math/law/medicine/finance/language/research/etc.]
@@ -131,7 +133,7 @@ Before stopping each day, complete:
 - 10 freelance proposals or pitches.
 - 15 paid research screeners.
 - 5 follow-ups.
-- Update [daily_execution_tracker.csv](/home/server/Downloads/make_100Doller_day/daily_execution_tracker.csv).
+- Update [daily_execution_tracker.csv](daily_execution_tracker.csv).
 
 Minimum success signal:
 
@@ -139,4 +141,3 @@ Minimum success signal:
 - One accepted assessment/project, or
 - One buyer reply asking for details, or
 - One scheduled research call/interview.
-

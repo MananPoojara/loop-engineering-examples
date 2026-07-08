@@ -71,6 +71,44 @@ OUTBOUND_FIELDS = [
     "notes",
 ]
 
+APPLICATION_FIELDS = [
+    "date",
+    "source_type",
+    "platform",
+    "signup_or_info_url",
+    "action",
+    "target_pay_path",
+    "source_health_status",
+    "source_health_note",
+    "source_health_final_url",
+    "status",
+    "follow_up_date",
+    "log_command",
+    "notes",
+]
+
+PROSPECT_FIELDS = [
+    "date",
+    "capture_row",
+    "outbound_row",
+    "slot",
+    "offer",
+    "price",
+    "platform",
+    "prospect_type",
+    "search_query",
+    "search_url",
+    "prospect_name",
+    "prospect_url",
+    "contact_path",
+    "personalization_note",
+    "message",
+    "status",
+    "follow_up_date",
+    "log_command",
+    "notes",
+]
+
 
 def read_csv(path: Path) -> list[dict[str, str]]:
     with path.open(newline="") as handle:
@@ -96,6 +134,55 @@ def append_evidence(path: Path, row: dict[str, str]) -> None:
     write_csv(path, rows, EVIDENCE_FIELDS)
 
 
+def append_note(row: dict[str, str], note: str) -> None:
+    if not note:
+        return
+    existing = row.get("notes", "")
+    row["notes"] = f"{existing} | {note}" if existing else note
+
+
+def rollup_prospect_to_parent_rows(args: argparse.Namespace, prospect_row: dict[str, str]) -> None:
+    outbound_row_number = int(prospect_row.get("outbound_row", "0") or 0)
+    if not outbound_row_number:
+        return
+
+    outbound_path = Path(args.outbound_batch)
+    outbound_rows = read_csv(outbound_path)
+    outbound_index = outbound_row_number - 1
+    if not 0 <= outbound_index < len(outbound_rows):
+        return
+
+    outbound_row = outbound_rows[outbound_index]
+    if outbound_row.get("status") == "not_started" or args.status in {"reply", "replied", "booked", "paid", "completed", "rejected", "declined", "scam"}:
+        outbound_row["status"] = args.status
+    append_note(
+        outbound_row,
+        f"prospect_row_{args.row}: {prospect_row.get('prospect_name') or prospect_row.get('contact_path') or prospect_row.get('prospect_url') or 'named prospect'}",
+    )
+    write_csv(outbound_path, outbound_rows, list(outbound_rows[0].keys()))
+
+    direct_row_number = int(outbound_row.get("offer_row", "0") or 0)
+    if not direct_row_number:
+        return
+
+    direct_path = Path(args.direct_queue)
+    direct_rows = read_csv(direct_path)
+    direct_index = direct_row_number - 1
+    if not 0 <= direct_index < len(direct_rows):
+        return
+
+    direct_row = direct_rows[direct_index]
+    if direct_row.get("status") == "not_started" or args.status in {"reply", "replied", "booked", "paid", "completed", "rejected", "declined", "scam"}:
+        direct_row["status"] = args.status
+    if args.follow_up_date:
+        direct_row["follow_up_date"] = args.follow_up_date
+    append_note(
+        direct_row,
+        f"prospect_row_{args.row}: {prospect_row.get('prospect_name') or prospect_row.get('contact_path') or prospect_row.get('prospect_url') or 'named prospect'}",
+    )
+    write_csv(direct_path, direct_rows, list(direct_rows[0].keys()))
+
+
 def mark_bid(args: argparse.Namespace) -> None:
     path = Path(args.bid_queue)
     rows = read_csv(path)
@@ -105,9 +192,7 @@ def mark_bid(args: argparse.Namespace) -> None:
 
     row = rows[index]
     row["status"] = args.status
-    if args.note:
-        existing = row.get("notes", "")
-        row["notes"] = f"{existing} | {args.note}" if existing else args.note
+    append_note(row, args.note)
     if args.follow_up_date:
         row["follow_up_date"] = args.follow_up_date
     write_csv(path, rows, list(rows[0].keys()))
@@ -140,9 +225,7 @@ def mark_direct(args: argparse.Namespace) -> None:
 
     row = rows[index]
     row["status"] = args.status
-    if args.note:
-        existing = row.get("notes", "")
-        row["notes"] = f"{existing} | {args.note}" if existing else args.note
+    append_note(row, args.note)
     if args.follow_up_date:
         row["follow_up_date"] = args.follow_up_date
     write_csv(path, rows, list(rows[0].keys()))
@@ -175,9 +258,7 @@ def mark_outbound(args: argparse.Namespace) -> None:
 
     row = rows[index]
     row["status"] = args.status
-    if args.note:
-        existing = row.get("notes", "")
-        row["notes"] = f"{existing} | {args.note}" if existing else args.note
+    append_note(row, args.note)
     write_csv(path, rows, list(rows[0].keys()))
 
     direct_row_number = int(row.get("offer_row", "0") or 0)
@@ -211,6 +292,93 @@ def mark_outbound(args: argparse.Namespace) -> None:
         )
 
     print(f"updated outbound row {args.row} to {args.status}")
+
+
+def mark_application(args: argparse.Namespace) -> None:
+    path = Path(args.application_queue)
+    rows = read_csv(path)
+    index = args.row - 1
+    if index < 0 or index >= len(rows):
+        raise SystemExit(f"application row {args.row} out of range; queue has {len(rows)} rows")
+
+    row = rows[index]
+    row["status"] = args.status
+    append_note(row, args.note)
+    if args.follow_up_date:
+        row["follow_up_date"] = args.follow_up_date
+    write_csv(path, rows, list(rows[0].keys()))
+
+    if args.add_tracker_row:
+        append_tracker(
+            Path(args.tracker),
+            {
+                "date": args.date,
+                "channel": row.get("source_type", ""),
+                "platform_or_contact": row.get("platform", ""),
+                "action": row.get("action", ""),
+                "target_job_or_offer": row.get("target_pay_path", ""),
+                "price_or_expected_pay": "",
+                "status": args.status,
+                "next_follow_up": row.get("follow_up_date", ""),
+                "notes": row.get("notes", ""),
+            },
+        )
+
+    print(f"updated application row {args.row} to {args.status}")
+
+
+def mark_prospect(args: argparse.Namespace) -> None:
+    path = Path(args.prospect_queue)
+    rows = read_csv(path)
+    index = args.row - 1
+    if index < 0 or index >= len(rows):
+        raise SystemExit(f"prospect row {args.row} out of range; queue has {len(rows)} rows")
+
+    row = rows[index]
+    row["status"] = args.status
+    for field, value in {
+        "prospect_name": args.prospect_name,
+        "prospect_url": args.prospect_url,
+        "contact_path": args.contact_path,
+        "personalization_note": args.personalization_note,
+    }.items():
+        if value:
+            row[field] = value
+    if args.note:
+        append_note(row, args.note)
+    if args.follow_up_date:
+        row["follow_up_date"] = args.follow_up_date
+    write_csv(path, rows, list(rows[0].keys()))
+    rollup_prospect_to_parent_rows(args, row)
+
+    if args.add_tracker_row:
+        prospect = row.get("prospect_name") or row.get("contact_path") or row.get("platform", "")
+        append_tracker(
+            Path(args.tracker),
+            {
+                "date": args.date,
+                "channel": "Direct offer",
+                "platform_or_contact": prospect,
+                "action": f"Prospect {args.status}: {row.get('offer', '')}",
+                "target_job_or_offer": row.get("offer", ""),
+                "price_or_expected_pay": row.get("price", ""),
+                "status": args.status,
+                "next_follow_up": row.get("follow_up_date", ""),
+                "notes": " | ".join(
+                    item
+                    for item in [
+                        row.get("platform", ""),
+                        row.get("prospect_url", ""),
+                        row.get("contact_path", ""),
+                        row.get("personalization_note", ""),
+                        row.get("notes", ""),
+                    ]
+                    if item
+                ),
+            },
+        )
+
+    print(f"updated prospect row {args.row} to {args.status}")
 
 
 def log_action(args: argparse.Namespace) -> None:
@@ -284,6 +452,8 @@ def main() -> None:
     parser.add_argument("--evidence-log", default="evidence_log.csv")
     parser.add_argument("--direct-queue", default="direct_outreach_queue.csv")
     parser.add_argument("--outbound-batch", default="today_outbound_batch.csv")
+    parser.add_argument("--application-queue", default="remote_application_queue.csv")
+    parser.add_argument("--prospect-queue", default="prospect_capture_queue.csv")
     subparsers = parser.add_subparsers(required=True)
 
     bid = subparsers.add_parser("mark-bid", help="Update a bid_queue.csv row by 1-based row number")
@@ -313,6 +483,28 @@ def main() -> None:
     outbound.add_argument("--date", default=date.today().isoformat())
     outbound.add_argument("--add-tracker-row", action="store_true")
     outbound.set_defaults(func=mark_outbound)
+
+    application = subparsers.add_parser("mark-application", help="Update a remote_application_queue.csv row by 1-based row number")
+    application.add_argument("--row", type=int, required=True)
+    application.add_argument("--status", default="submitted")
+    application.add_argument("--note", default="")
+    application.add_argument("--follow-up-date", default=(date.today() + timedelta(days=1)).isoformat())
+    application.add_argument("--date", default=date.today().isoformat())
+    application.add_argument("--add-tracker-row", action="store_true")
+    application.set_defaults(func=mark_application)
+
+    prospect = subparsers.add_parser("mark-prospect", help="Update a prospect_capture_queue.csv row by 1-based row number")
+    prospect.add_argument("--row", type=int, required=True)
+    prospect.add_argument("--status", default="sent")
+    prospect.add_argument("--prospect-name", default="")
+    prospect.add_argument("--prospect-url", default="")
+    prospect.add_argument("--contact-path", default="")
+    prospect.add_argument("--personalization-note", default="")
+    prospect.add_argument("--note", default="")
+    prospect.add_argument("--follow-up-date", default=(date.today() + timedelta(days=1)).isoformat())
+    prospect.add_argument("--date", default=date.today().isoformat())
+    prospect.add_argument("--add-tracker-row", action="store_true")
+    prospect.set_defaults(func=mark_prospect)
 
     action = subparsers.add_parser("log-action", help="Append an arbitrary tracker action")
     action.add_argument("--date", default=date.today().isoformat())

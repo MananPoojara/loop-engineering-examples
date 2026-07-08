@@ -9,6 +9,8 @@ from datetime import date
 from pathlib import Path
 from urllib.parse import quote_plus
 
+from queue_utils import merge_existing_rows
+
 
 BATCH_FIELDS = [
     "date",
@@ -28,19 +30,26 @@ BATCH_FIELDS = [
 
 
 OFFER_KEYWORDS = {
+    "AI-assisted website QA rush": [
+        "shopify store contact {location}",
+        "saas founder signup flow",
+        "ecommerce checkout issues",
+        "landing page agency contact",
+        "online booking website small business",
+    ],
     "Spreadsheet cleanup rush": [
-        "small business messy spreadsheet {location}",
-        "bookkeeper spreadsheet cleanup help {location}",
+        "small business messy spreadsheet",
+        "bookkeeper spreadsheet cleanup help",
         "operations manager google sheets cleanup",
         "realtor spreadsheet leads cleanup",
         "coach client spreadsheet cleanup",
     ],
-    "Checkout or signup QA rush": [
-        "ecommerce store checkout issues {location}",
-        "shopify store contact {location}",
-        "saas founder signup flow",
-        "local business online booking {location}",
-        "agency website QA checkout flow",
+    "Small script or automation triage": [
+        "founder repetitive spreadsheet task",
+        "small business automation spreadsheet",
+        "agency operations automation script",
+        "creator workflow automation help",
+        "ecommerce csv automation help",
     ],
     "AI content fact-check rush": [
         "agency AI content editing",
@@ -84,11 +93,37 @@ def write_csv(path: Path, rows: list[dict[str, str]]) -> None:
         writer.writerows(rows)
 
 
+def row_key(row: dict[str, str]) -> tuple[str, str, str]:
+    return (row.get("offer", ""), row.get("platform", ""), row.get("search_query", ""))
+
+
+def normalize_rows(rows: list[dict[str, str]]) -> list[dict[str, str]]:
+    normalized = []
+    for index, row in enumerate(rows, start=1):
+        clean = {field: row.get(field, "") for field in BATCH_FIELDS}
+        clean["batch_row"] = str(index)
+        clean["log_command"] = f'python3 action_logger.py mark-outbound --row {index} --status sent --note "CONTACT_OR_GROUP" --add-tracker-row'
+        normalized.append(clean)
+    return normalized
+
+
+def keep_progress_rows(new_rows: list[dict[str, str]], existing_rows: list[dict[str, str]], limit: int) -> list[dict[str, str]]:
+    progressed = [row for row in existing_rows if row.get("status") and row.get("status") != "not_started"]
+    used = {row_key(row) for row in progressed}
+    combined = list(progressed)
+    for row in new_rows:
+        if row_key(row) in used:
+            continue
+        combined.append(row)
+        used.add(row_key(row))
+    return normalize_rows(combined[: max(limit, len(progressed))])
+
+
 def source_score(source: dict[str, str], offer: str) -> int:
     platform = source.get("platform", "")
-    if "Spreadsheet" in offer and platform in {"Google Search", "LinkedIn"}:
+    if ("Spreadsheet" in offer or "automation" in offer) and platform in {"Google Search", "LinkedIn"}:
         return 0
-    if "Checkout" in offer and platform in {"Google Maps", "Google Search"}:
+    if ("Checkout" in offer or "website QA" in offer) and platform in {"Google Maps", "Google Search", "LinkedIn"}:
         return 0
     if "AI content" in offer and platform == "LinkedIn":
         return 0
@@ -99,13 +134,13 @@ def source_score(source: dict[str, str], offer: str) -> int:
 
 def source_matches_offer(source: dict[str, str], offer: str) -> bool:
     prospect_type = source.get("prospect_type", "")
-    if "Spreadsheet" in offer:
+    if "Spreadsheet" in offer or "automation" in offer:
         return prospect_type in {
             "small business spreadsheet pain",
             "founders and operators",
             "B2B agencies and recruiters",
         }
-    if "Checkout" in offer:
+    if "Checkout" in offer or "website QA" in offer:
         return prospect_type in {
             "local businesses with booking/order flows",
             "ecommerce stores",
@@ -231,7 +266,10 @@ def main() -> None:
     args = parser.parse_args()
 
     settings = read_settings(Path(args.settings))
+    existing_rows = read_csv(Path(args.csv_output))
     rows = build_rows(read_csv(Path(args.direct_queue)), read_csv(Path(args.sources)), settings)
+    rows = merge_existing_rows(rows, existing_rows, ["offer", "platform", "search_query"])
+    rows = keep_progress_rows(rows, existing_rows, int(settings.get("daily_direct_rows", "20")))
     write_csv(Path(args.csv_output), rows)
     write_markdown(Path(args.md_output), rows, settings)
     print(f"wrote {args.csv_output}")
